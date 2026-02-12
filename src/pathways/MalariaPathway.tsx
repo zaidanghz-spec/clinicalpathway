@@ -1,0 +1,492 @@
+import { PathwayFlowchart } from "../PathwayFlowchart";
+
+export function MalariaPathway() {
+  return (
+    <PathwayFlowchart
+      title="Malaria Pathway"
+      description="Evidence-based management for malaria with focus on P. falciparum and P. vivax common in Indonesia (WHO 2021 Guidelines, Indonesian Malaria Protocol)"
+      steps={[
+        {
+          type: "start",
+          title: "Suspected Malaria",
+          content: "Fever + travel to/residence in endemic area (Eastern Indonesia: Papua, Maluku, NTT)",
+          time: "Day 0",
+        },
+        {
+          type: "assessment",
+          title: "Rapid Diagnostic Testing",
+          content: "Immediate malaria diagnosis - DO NOT DELAY TREATMENT",
+          time: "Within 2 hours",
+          urgent: true,
+          criteria: [
+            "Rapid Diagnostic Test (RDT) - detects Plasmodium antigens (HRP2 for P. falciparum, pLDH for non-falciparum)",
+            "Thick/thin blood smear (GOLD STANDARD) - species identification & parasitemia level",
+            "Complete blood count: Anemia, thrombocytopenia common",
+            "Quick assessment: Can patient take oral meds? Signs of severe malaria?",
+            "Travel/residence history: Which region? When? Prophylaxis use?",
+            "Pregnancy test for females of childbearing age (critical for treatment choice)",
+          ],
+        },
+        {
+          type: "decision",
+          title: "RDT/Blood Smear Result?",
+          content: "Confirm malaria diagnosis and identify species if possible",
+          branches: [
+            {
+              label: "Positive for Malaria",
+              path: "positive",
+              description: "Proceed to species/severity assessment",
+            },
+            {
+              label: "Negative - Consider Other Diagnosis",
+              path: "negative",
+              description: "Unlikely malaria, look for alternatives",
+            },
+          ],
+        },
+        {
+          type: "intervention",
+          title: "Alternative Diagnosis Workup",
+          content: "Malaria ruled out - evaluate other tropical fevers",
+          path: "negative",
+          criteria: [
+            "Consider: Dengue (very common in Indonesia), Typhoid, Leptospirosis",
+            "If high clinical suspicion despite negative test: Repeat smear in 12-24h (early/low parasitemia may be negative)",
+            "Empiric treatment NOT recommended if test negative (unless severe illness + high suspicion)",
+            "Follow dengue or typhoid pathways as appropriate",
+          ],
+        },
+
+        // POSITIVE MALARIA - SEVERITY ASSESSMENT
+        {
+          type: "assessment",
+          title: "Severe Malaria Criteria Assessment",
+          content: "Screen for WHO severe malaria criteria - LIFE THREATENING",
+          path: "positive",
+          urgent: true,
+          criteria: [
+            "Impaired consciousness (GCS <11) or prostration (unable to sit/stand)",
+            "Respiratory distress or pulmonary edema",
+            "Seizures (>2 in 24h)",
+            "Shock (SBP <80 mmHg, cold extremities)",
+            "Acute kidney injury (Cr >3 mg/dL or oliguria <400mL/24h)",
+            "Severe anemia (Hb <5 g/dL or Hct <15%)",
+            "Hypoglycemia (glucose <40 mg/dL)",
+            "Acidosis (pH <7.25 or lactate >5 mmol/L)",
+            "Hyperparasitemia (>5% RBCs infected in non-immune patient)",
+            "Hyperbilirubinemia (>3 mg/dL)",
+            "Hemoglobinuria (dark urine - 'blackwater fever')",
+          ],
+        },
+        {
+          type: "decision",
+          title: "Severe Malaria Present?",
+          content: "Any ONE criterion = severe malaria",
+          path: "positive",
+          branches: [
+            {
+              label: "Yes - Severe Malaria",
+              path: "severe",
+              description: "ICU admission, IV artesunate",
+            },
+            {
+              label: "No - Uncomplicated Malaria",
+              path: "uncomplicated",
+              description: "Oral artemisinin-based therapy",
+            },
+          ],
+        },
+
+        // ===== SEVERE MALARIA PATHWAY =====
+        {
+          type: "intervention",
+          title: "ICU Admission - IV Artesunate",
+          content: "LIFE-SAVING immediate treatment - DO NOT DELAY",
+          path: "severe",
+          urgent: true,
+          time: "First hour - CRITICAL",
+          criteria: [
+            "ICU admission immediately",
+            "IV ARTESUNATE 2.4 mg/kg IV bolus at 0h, 12h, 24h, then ONCE daily until oral therapy possible",
+            "If artesunate unavailable: IV Artemether 3.2mg/kg IM loading, then 1.6mg/kg IM daily OR IV Quinine",
+            "IV Quinine (if no artesunate): 20mg/kg loading dose in 4h, then 10mg/kg Q8h (monitor ECG - QT prolongation)",
+            "NEVER give quinine loading if patient had quinine/quinidine in prior 24h",
+            "IV fluids: Cautious - risk of pulmonary edema (target CVP 0-5 cmH2O)",
+            "Oxygen: Maintain SpO2 >94%",
+            "Monitor glucose Q4h: Dextrose 10% infusion if hypoglycemia",
+          ],
+        },
+        {
+          type: "assessment",
+          title: "Species Identification & Parasitemia",
+          content: "Determine Plasmodium species for treatment planning",
+          path: "severe",
+          criteria: [
+            "P. falciparum - most dangerous, causes cerebral malaria (90% of severe cases)",
+            "P. vivax - can cause severe disease (rare), has liver hypnozoites",
+            "P. knowlesi - can rapidly progress (high parasitemia)",
+            "Mixed infection possible",
+            "Quantify parasitemia: Count % infected RBCs on thin smear",
+            "Repeat smear Q12-24h to monitor parasite clearance",
+          ],
+        },
+        {
+          type: "monitoring",
+          title: "ICU Intensive Monitoring",
+          content: "Critical care for severe malaria complications",
+          path: "severe",
+          urgent: true,
+          time: "First 48-72 hours critical",
+          criteria: [
+            "Continuous vital signs monitoring",
+            "Neurological assessment Q1-2h (GCS, pupillary response)",
+            "Glucose monitoring Q4-6h (malaria + quinine cause hypoglycemia)",
+            "Fluid balance: Strict I&O, CVP monitoring (avoid fluid overload)",
+            "Urine output via Foley (target >0.5 mL/kg/hr)",
+            "Daily CBC, metabolic panel, LFTs, creatinine",
+            "Lactate Q6-12h if acidosis",
+            "Blood smear Q12-24h (expect parasitemia to drop)",
+            "Hemolysis monitoring: Haptoglobin, LDH, indirect bilirubin",
+          ],
+        },
+        {
+          type: "intervention",
+          title: "Manage Specific Complications",
+          content: "Targeted interventions for severe malaria complications",
+          path: "severe",
+          urgent: true,
+          criteria: [
+            "CEREBRAL MALARIA: Avoid steroids (harmful), control seizures (lorazepam/phenytoin), consider mannitol if cerebral edema, position head up 30°",
+            "ACUTE KIDNEY INJURY: Fluid challenge first, furosemide if overload, dialysis if refractory (Cr >5, K >6.5, acidosis, uremia)",
+            "SEVERE ANEMIA: Transfuse if Hb <5 OR Hb <7 with respiratory distress (use packed RBCs slowly)",
+            "PULMONARY EDEMA: Furosemide, elevate head, consider intubation if severe",
+            "HYPOGLYCEMIA: IV Dextrose 50% 50mL bolus, then D10 infusion, recheck q1h until stable",
+            "ACIDOSIS: Treat underlying cause, consider bicarbonate if pH <7.1",
+            "DIC/BLEEDING: FFP, platelets, cryoprecipitate as needed",
+            "SEIZURES: Lorazepam 0.1mg/kg IV, then phenytoin loading",
+          ],
+        },
+        {
+          type: "decision",
+          title: "Clinical Improvement After 48-72h?",
+          content: "Assess response to IV artesunate",
+          path: "severe",
+          urgent: true,
+          branches: [
+            {
+              label: "Yes - Improving",
+              path: "severe-improving",
+              description: "Parasitemia falling, consciousness improving",
+            },
+            {
+              label: "No - Refractory/Deteriorating",
+              path: "refractory-severe",
+              description: "No improvement or worsening",
+            },
+          ],
+        },
+        {
+          type: "intervention",
+          title: "Refractory Severe Malaria Management",
+          content: "Advanced critical care for treatment failure",
+          path: "refractory-severe",
+          urgent: true,
+          criteria: [
+            "Verify correct artesunate dosing and administration",
+            "Check for concomitant bacterial infection (malaria + sepsis common) - start empiric antibiotics (ceftriaxone)",
+            "Consider exchange transfusion if parasitemia >30% (rarely available)",
+            "Supportive care: Mechanical ventilation, renal replacement therapy, vasopressors",
+            "Repeat blood smear - confirm parasite clearance or resistance",
+            "Multidisciplinary team: Infectious disease, nephrology, neurology consults",
+            "Monitor for delayed hemolysis (can occur 1-2 weeks post-artesunate)",
+          ],
+        },
+        {
+          type: "intervention",
+          title: "Switch to Oral Therapy",
+          content: "Step down when patient able to take orals",
+          path: "severe-improving",
+          time: "Usually day 3-5",
+          criteria: [
+            "Switch criteria: Tolerating orals, conscious, parasitemia <1%, no vomiting",
+            "Complete TOTAL 7 days of artesunate (IV + oral combined) OR",
+            "After 3 days IV artesunate: Switch to ACT (Artemisinin Combination Therapy)",
+            "ACT options: See uncomplicated malaria treatment below",
+            "CRITICAL: If P. vivax or P. ovale → Add Primaquine for radical cure (see below)",
+          ],
+        },
+        {
+          type: "discharge",
+          title: "Severe Malaria Recovery",
+          content: "Survived severe malaria - long-term monitoring needed",
+          path: "severe-improving",
+          criteria: [
+            "Completed full antimalarial course",
+            "Afebrile >48 hours",
+            "Parasitemia cleared (negative smear x2)",
+            "All organ functions normalized or improving",
+            "Tolerating regular diet",
+            "Follow-up in 1 week: CBC (monitor for delayed hemolysis post-artesunate)",
+            "If P. vivax: Start Primaquine after discharge if not already given",
+            "Malaria prevention education for future",
+            "Neurological sequelae possible in cerebral malaria - neuro follow-up if indicated",
+          ],
+        },
+
+        // ===== UNCOMPLICATED MALARIA PATHWAY =====
+        {
+          type: "assessment",
+          title: "Determine Plasmodium Species",
+          content: "Species identification critical for treatment selection",
+          path: "uncomplicated",
+          criteria: [
+            "P. falciparum - most common severe malaria, no liver stage",
+            "P. vivax - has dormant liver stage (hypnozoites) → needs Primaquine",
+            "P. ovale - rare in Indonesia, also has liver stage",
+            "P. knowlesi - increasingly recognized in Kalimantan/Borneo",
+            "P. malariae - rare, no liver stage",
+            "If species unknown on RDT: Treat as P. falciparum + give Primaquine for possible P. vivax",
+          ],
+        },
+        {
+          type: "decision",
+          title: "Which Species?",
+          content: "Treatment differs based on Plasmodium species",
+          path: "uncomplicated",
+          branches: [
+            {
+              label: "P. falciparum or Unknown",
+              path: "falciparum",
+              description: "ACT therapy, no Primaquine needed",
+            },
+            {
+              label: "P. vivax / P. ovale",
+              path: "vivax",
+              description: "ACT + Primaquine for radical cure",
+            },
+          ],
+        },
+
+        // P. FALCIPARUM PATHWAY
+        {
+          type: "assessment",
+          title: "Check Contraindications & Pregnancy",
+          content: "Important considerations before ACT selection",
+          path: "falciparum",
+          criteria: [
+            "Pregnancy status (all ACTs safe except artesunate in 1st trimester)",
+            "G6PD status (required before Primaquine - not needed for pure P. falciparum)",
+            "Drug allergies",
+            "Concurrent medications (check interactions)",
+            "Ability to take oral medications (vomiting?)",
+          ],
+        },
+        {
+          type: "intervention",
+          title: "P. falciparum - ACT Therapy",
+          content: "Artemisinin-based Combination Therapy - First line treatment",
+          path: "falciparum",
+          time: "3 days",
+          criteria: [
+            "FIRST LINE: Artemether-Lumefantrine (Coartem) - 4 tablets at 0, 8, 24, 36, 48, 60 hours (with fatty food/milk)",
+            "ALTERNATIVE: Dihydroartemisinin-Piperaquine (DHA-PPQ) - 3-4 tablets OD x 3 days (easier dosing)",
+            "ALTERNATIVE: Artesunate-Amodiaquine - 4mg/kg artesunate + 10mg/kg amodiaquine OD x 3 days",
+            "For PREGNANCY (1st trimester): Quinine 10mg/kg TID x 7 days + Clindamycin 10mg/kg BID x 7 days",
+            "For PREGNANCY (2nd/3rd trimester): Any ACT above is safe",
+            "Add SINGLE dose Primaquine 0.25mg/kg (as gametocytocide - prevents transmission) ONLY IF G6PD normal",
+            "Antipyretics: Paracetamol PRN",
+          ],
+        },
+        {
+          type: "monitoring",
+          title: "Outpatient Monitoring - P. falciparum",
+          content: "Follow-up to ensure cure and detect early treatment failure",
+          path: "falciparum",
+          time: "Days 1-28",
+          criteria: [
+            "Day 3 follow-up: CRITICAL - should be afebrile and feeling better",
+            "If fever persists day 3: Treatment failure - admit for IV therapy",
+            "Ensure compliance: All 6 doses artemether-lumefantrine with fatty food",
+            "Patient education: Complete full course, return if fever recurs",
+            "Day 28 follow-up: Blood smear to confirm cure",
+            "Watch for recrudescence (treatment failure) - usually within 28 days",
+          ],
+        },
+        {
+          type: "decision",
+          title: "Fever Cleared by Day 3?",
+          content: "Early treatment failure assessment",
+          path: "falciparum",
+          branches: [
+            {
+              label: "Yes - Responding",
+              path: "falciparum-success",
+              description: "Continue current treatment",
+            },
+            {
+              label: "No - Treatment Failure",
+              path: "treatment-failure-malaria",
+              description: "Admit for IV therapy",
+            },
+          ],
+        },
+        {
+          type: "intervention",
+          title: "Treatment Failure - Hospital Admission",
+          content: "Early treatment failure or possible resistance",
+          path: "treatment-failure-malaria",
+          urgent: true,
+          criteria: [
+            "Admit to hospital",
+            "Blood smear: Check parasitemia, ensure correct species diagnosis",
+            "Start IV Artesunate 2.4mg/kg at 0, 12, 24h then daily",
+            "Rule out severe malaria criteria",
+            "Consider: Non-compliance, vomiting of meds, drug resistance (rare in Indonesia), wrong diagnosis",
+            "Infectious disease consultation",
+          ],
+        },
+        {
+          type: "discharge",
+          title: "P. falciparum - Cured",
+          content: "Successful treatment, no relapse expected",
+          path: "falciparum-success",
+          criteria: [
+            "Completed 3-day ACT course",
+            "Afebrile >72 hours",
+            "Feeling well, normal activity",
+            "Day 28 smear negative (or unable to follow-up)",
+            "Malaria prevention education: Bed nets, repellent, prophylaxis if returning to endemic area",
+            "No relapse expected (P. falciparum has no liver stage)",
+            "Return if fever recurs (could be new infection or recrudescence)",
+          ],
+        },
+
+        // P. VIVAX PATHWAY
+        {
+          type: "assessment",
+          title: "G6PD Testing - MANDATORY",
+          content: "Check G6PD before Primaquine (risk of severe hemolysis if deficient)",
+          path: "vivax",
+          urgent: true,
+          criteria: [
+            "G6PD qualitative test (fluorescent spot test or rapid test)",
+            "G6PD quantitative if available (gold standard)",
+            "If G6PD DEFICIENT: CONTRAINDICATION to Primaquine",
+            "If G6PD test unavailable: Either skip Primaquine (risk of relapse) OR give Primaquine with close monitoring",
+            "Pregnancy: Primaquine CONTRAINDICATED (wait until after delivery + breastfeeding)",
+            "Baseline CBC, especially hemoglobin",
+          ],
+        },
+        {
+          type: "decision",
+          title: "G6PD Status?",
+          content: "Determines if Primaquine can be safely given",
+          path: "vivax",
+          branches: [
+            {
+              label: "G6PD Normal",
+              path: "vivax-normal-g6pd",
+              description: "Safe to give Primaquine - radical cure",
+            },
+            {
+              label: "G6PD Deficient or Pregnant",
+              path: "vivax-g6pd-deficient",
+              description: "Cannot give Primaquine",
+            },
+          ],
+        },
+
+        // G6PD NORMAL PATHWAY
+        {
+          type: "intervention",
+          title: "P. vivax - ACT + Primaquine (Radical Cure)",
+          content: "Combination therapy to eliminate blood and liver stages",
+          path: "vivax-normal-g6pd",
+          time: "3 days ACT + 14 days Primaquine",
+          criteria: [
+            "ACT options (same as P. falciparum): Artemether-lumefantrine OR DHA-Piperaquine x 3 days",
+            "PLUS Primaquine 0.5 mg/kg/day (30mg for 70kg adult) PO daily x 14 days",
+            "Alternative: Primaquine 0.75mg/kg weekly x 8 weeks (if adherence concern)",
+            "Take Primaquine with food to reduce GI upset",
+            "Educate patient: MUST complete full 14 days of Primaquine to prevent relapse",
+            "Monitor for hemolysis: Dark urine, jaundice, fatigue",
+          ],
+        },
+        {
+          type: "monitoring",
+          title: "Monitoring During Primaquine Therapy",
+          content: "Watch for hemolysis during 14-day course",
+          path: "vivax-normal-g6pd",
+          time: "Days 1-14",
+          criteria: [
+            "Day 7 CBC: Check Hb (mild hemolysis common, Hb drop 1-2g acceptable)",
+            "Patient education: Report dark urine, yellow eyes, severe fatigue immediately",
+            "If significant hemolysis (Hb drop >3g): Stop Primaquine, supportive care",
+            "Ensure adherence - call/SMS reminders helpful",
+            "Fever should resolve by day 3 (from ACT)",
+          ],
+        },
+        {
+          type: "discharge",
+          title: "P. vivax - Radical Cure Achieved",
+          content: "Completed treatment, relapse risk minimized",
+          path: "vivax-normal-g6pd",
+          criteria: [
+            "Completed 3-day ACT + 14-day Primaquine",
+            "Afebrile, feeling well",
+            "No significant hemolysis",
+            "Blood smear negative",
+            "Relapse risk <5% with proper Primaquine therapy",
+            "Follow-up if fever recurs (could be relapse if Primaquine not completed, or new infection)",
+            "Malaria prevention education",
+          ],
+        },
+
+        // G6PD DEFICIENT PATHWAY
+        {
+          type: "intervention",
+          title: "P. vivax - ACT Only (No Primaquine)",
+          content: "Treatment of acute infection without radical cure",
+          path: "vivax-g6pd-deficient",
+          time: "3 days",
+          criteria: [
+            "ACT x 3 days (same as above)",
+            "SKIP Primaquine due to G6PD deficiency or pregnancy",
+            "Patient education: High risk of RELAPSE (up to 80% within 1 year)",
+            "Counsel to return immediately if fever recurs",
+            "Consider weekly chloroquine suppression if in endemic area (not radical cure)",
+            "If pregnant: Defer Primaquine until after delivery and breastfeeding complete",
+          ],
+        },
+        {
+          type: "monitoring",
+          title: "Close Follow-up - Relapse Watch",
+          content: "Monitoring for relapse without Primaquine",
+          path: "vivax-g6pd-deficient",
+          time: "6-12 months",
+          criteria: [
+            "Patient education: Return IMMEDIATELY if fever recurs",
+            "Follow-up at 1, 3, 6 months if possible",
+            "Each relapse treated with ACT again",
+            "If multiple relapses: Hematology consult for possible Primaquine with close monitoring",
+            "Alternative: Tafenoquine (new drug, single dose) if available and mild G6PD deficiency",
+          ],
+        },
+        {
+          type: "discharge",
+          title: "P. vivax - Acute Infection Cleared (Relapse Risk High)",
+          content: "Blood stage cleared, but liver hypnozoites remain",
+          path: "vivax-g6pd-deficient",
+          criteria: [
+            "Completed 3-day ACT",
+            "Afebrile, blood smear negative",
+            "Patient understands HIGH relapse risk",
+            "Given clear return precautions",
+            "Consider malaria prophylaxis if returning to endemic area",
+            "If pregnant: Follow-up postpartum for Primaquine therapy",
+          ],
+        },
+      ]}
+    />
+  );
+}

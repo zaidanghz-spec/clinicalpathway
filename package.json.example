@@ -1,0 +1,25 @@
+{
+  "name": "clinical-pathway-indonesia",
+  "version": "1.0.0",
+  "description": "Evidence-based clinical pathways for 30 common diseases in Indonesia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "deploy:vercel": "vercel --prod",
+    "deploy:netlify": "netlify deploy --prod"
+  },
+  "keywords": [
+    "clinical-pathway",
+    "medical",
+    "healthcare",
+    "indonesia",
+    "evidence-based-medicine",
+    "WHO-guidelines"
+  ],
+  "author": "Your Name",
+  "license": "UNLICENSED"
+}
